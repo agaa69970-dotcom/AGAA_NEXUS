@@ -27,6 +27,7 @@ jobs:
           if [ ! -d android ]; then
             flutter create --platforms=android --org com.agaa.nexus .
           fi
+          rm -rf test
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos
       - run: flutter build apk --debug
