@@ -18,6 +18,15 @@ jobs:
         with:
           flutter-version: '3.29.3'
           cache: true
+      - name: Verify project root
+        run: |
+          ls -la
+          test -f pubspec.yaml
+      - name: Ensure Android platform files exist
+        run: |
+          if [ ! -d android ]; then
+            flutter create --platforms=android --org com.agaa.nexus .
+          fi
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos
       - run: flutter build apk --debug
