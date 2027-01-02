@@ -5,6 +5,9 @@ on:
   push:
     branches: [ main ]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -30,9 +33,11 @@ jobs:
           rm -rf test
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos
-      - run: flutter build apk --debug
-      - uses: actions/upload-artifact@v4
+      - run: flutter build apk --release --split-per-abi
+      - name: Publish Release APK splits
+        uses: softprops/action-gh-release@v2
         with:
-          name: agaa-nexus-debug-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          tag_name: v0.1.0-${{ github.run_number }}
+          name: AGAA NEXUS v0.1.0 (Build ${{ github.run_number }})
+          files: build/app/outputs/flutter-apk/app-*-release.apk
           
