@@ -65,9 +65,14 @@ class NexusEntry {
     if (raw == null || raw.isEmpty) return [];
     final decoded = jsonDecode(raw);
     if (decoded is! List) return [];
-    return decoded
-        .whereType>()
-        .map(NexusEntry.fromMap)
-        .toList();
+    final result = <NexusEntry>[];
+    for (final item in decoded) {
+      if (item is Map<String, dynamic>) {
+        result.add(NexusEntry.fromMap(item));
+      } else if (item is Map) {
+        result.add(NexusEntry.fromMap(Map<String, dynamic>.from(item)));
+      }
+    }
+    return result;
   }
 }
