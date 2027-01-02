@@ -1,43 +1,71 @@
-name: Build AGAA NEXUS APK
+name: Build Android APK
 
 on:
-  workflow_dispatch:
   push:
     branches: [ main ]
-
-permissions:
-  contents: write
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify project root
+        run: |
+          pwd
+          ls -la
+          test -f pubspec.yaml
+
+      - name: Ensure Android platform files exist
+        run: |
+          if [ ! -d android/app ]; then
+            flutter create --platforms=android .
+          fi
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - uses: subosito/flutter-action@v2
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.29.3'
+          flutter-version: '3.24.0'
+          channel: stable
           cache: true
-      - name: Verify project root
+
+      - name: Run flutter pub get
+        run: flutter pub get
+
+      - name: Run flutter analyze --no-fatal-infos
+        run: flutter analyze --no-fatal-infos
+
+      - name: Build single release APK
+        run: flutter build apk --release
+
+      - name: Verify APK output exists
         run: |
-          ls -la
-          test -f pubspec.yaml
-      - name: Ensure Android platform files exist
-        run: |
-          if [ ! -d android ]; then
-            flutter create --platforms=android --org com.agaa.nexus .
-          fi
-          rm -rf test
-      - run: flutter pub get
-      - run: flutter analyze --no-fatal-infos
-      - run: flutter build apk --release --split-per-abi
-      - name: Publish Release APK splits
+          ls -lh build/app/outputs/flutter-apk/
+          test -f build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Upload Release APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: agaa-nexus-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+
+      - name: Publish Release APK
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v0.1.0-${{ github.run_number }}
           name: AGAA NEXUS v0.1.0 (Build ${{ github.run_number }})
-          files: build/app/outputs/flutter-apk/app-*-release.apk
+          files: build/app/outputs/flutter-apk/app-release.apk
           
