@@ -290,12 +290,10 @@ class _PortalDetailScreenState extends State<PortalDetailScreen> {
   }
 
   Widget _buildInteractiveList(PortalItem portal, AppLocalizations loc) {
-    final headerKey = portal.id == 'projects'
-        ? 'projects_header'
-        : 'intelligence_header';
-    final emptyKey = portal.id == 'projects'
-        ? 'empty_projects'
-        : 'empty_intelligence';
+    final headerKey =
+        portal.id == 'projects' ? 'projects_header' : 'intelligence_header';
+    final emptyKey =
+        portal.id == 'projects' ? 'empty_projects' : 'empty_intelligence';
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(18, 10, 18, 84),
@@ -541,4 +539,37 @@ class _PortalDetailScreenState extends State<PortalDetailScreen> {
               loc.t('portal_active'),
               textAlign: TextAlign.center,
               style: const TextStyle(
-                f
+                fontSize: 15,
+                color: NexusTheme.textPrimary,
+                height: 1.5,
+              ),
+            ),
+          ),
+          const SizedBox(height: 36),
+          SizedBox(
+            width: double.infinity,
+            height: 52,
+            child: ElevatedButton.icon(
+              onPressed: () => Navigator.of(context).pop(),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: portal.accentColor,
+                foregroundColor: Colors.black,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              icon: const Icon(Icons.hub_rounded),
+              label: Text(
+                loc.t('back'),
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
