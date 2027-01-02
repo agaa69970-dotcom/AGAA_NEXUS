@@ -1,5 +1,5 @@
 name: agaa_nexus
-description: AGAA NEXUS - Phase 02 Interactive Portals
+description: AGAA NEXUS - Phase 03 Code Studio & Cloud APK Builder
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -12,6 +12,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   shared_preferences: ^2.3.3
+  http: ^1.2.2
 
 dev_dependencies:
   flutter_test:
