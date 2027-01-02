@@ -38,7 +38,7 @@ jobs:
       - name: Ensure Android platform files exist
         run: |
           if [ ! -d android/app ]; then
-            flutter create --platforms=android .
+            flutter create --platforms=android --project-name agaa_nexus .
           fi
 
       - name: Run flutter pub get
