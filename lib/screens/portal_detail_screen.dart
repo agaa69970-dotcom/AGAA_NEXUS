@@ -1,10 +1,10 @@
-import 'code_studio_screen.dart';
 import 'package:flutter/material.dart';
 import '../core/localization/app_localizations.dart';
 import '../core/storage/nexus_storage.dart';
 import '../core/theme/nexus_theme.dart';
 import '../models/nexus_module_data.dart';
 import '../models/portal_item.dart';
+import 'code_studio_screen.dart';
 
 class PortalDetailScreen extends StatefulWidget {
   final PortalItem portal;
@@ -101,7 +101,7 @@ class _PortalDetailScreenState extends State<PortalDetailScreen> {
                     ),
                     const SizedBox(height: 14),
                     DropdownButtonFormField<String>(
-                      value: status,
+                      initialValue: status,
                       dropdownColor: NexusTheme.surface,
                       style: const TextStyle(color: NexusTheme.textPrimary),
                       items: [
@@ -401,18 +401,43 @@ class _PortalDetailScreenState extends State<PortalDetailScreen> {
                                       _statusLabel(item.status),
                                       style: const TextStyle(fontSize: 11),
                                     ),
-                                    backgroundColor:
-                                        portal.accentColor.withValues(alpha: 0.16),
+                                    backgroundColor: portal.accentColor
+                                        .withValues(alpha: 0.16),
                                     side: BorderSide.none,
                                   ),
+                                  if (portal.id == 'projects')
+                                    IconButton(
+                                      icon: const Icon(
+                                        Icons.code_rounded,
+                                        size: 22,
+                                      ),
+                                      color: portal.accentColor,
+                                      tooltip: 'Code Studio',
+                                      onPressed: () {
+                                        Navigator.of(context).push(
+                                          MaterialPageRoute(
+                                            builder: (_) => CodeStudioScreen(
+                                              projectId: item.id,
+                                              projectTitle: item.title,
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                    ),
                                   IconButton(
-                                    icon: const Icon(Icons.edit_outlined, size: 20),
+                                    icon: const Icon(
+                                      Icons.edit_outlined,
+                                      size: 20,
+                                    ),
                                     color: NexusTheme.textSecondary,
                                     onPressed: () =>
                                         _openEntryDialog(existing: item),
                                   ),
                                   IconButton(
-                                    icon: const Icon(Icons.delete_outline, size: 20),
+                                    icon: const Icon(
+                                      Icons.delete_outline,
+                                      size: 20,
+                                    ),
                                     color: Colors.redAccent,
                                     onPressed: () => _deleteEntry(item.id),
                                   ),
