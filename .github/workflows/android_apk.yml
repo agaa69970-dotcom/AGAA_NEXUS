@@ -22,12 +22,6 @@ jobs:
           ls -la
           test -f pubspec.yaml
 
-      - name: Ensure Android platform files exist
-        run: |
-          if [ ! -d android/app ]; then
-            flutter create --platforms=android .
-          fi
-
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -40,6 +34,12 @@ jobs:
           flutter-version: '3.24.0'
           channel: stable
           cache: true
+
+      - name: Ensure Android platform files exist
+        run: |
+          if [ ! -d android/app ]; then
+            flutter create --platforms=android .
+          fi
 
       - name: Run flutter pub get
         run: flutter pub get
